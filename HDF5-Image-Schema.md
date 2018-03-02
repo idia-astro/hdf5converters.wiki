@@ -1,4 +1,4 @@
-## Extension to HDFITS schema
+## Requirements
 
 We have considered adopting the [HDFITS](http://fits2hdf.readthedocs.io)[ [1]](http://www.sciencedirect.com/science/article/pii/S2213133715000554) schema as a starting point, as this closely resembles the FITS standard, and would allow for easy conversion of N-dimensional data sets.
 
@@ -29,6 +29,7 @@ DEEP_2_I_cube.h5
 -- Primary
    -- COMMENT
    -- HISTORY
+   -- PERCENTILE_RANKS (Dataset of length M, containing the list of percentile ranks (e.g. 99.9, 0.01)
    -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
    -- SwizzledData (group which collects all swizzled datasets)
       -- DATA_ZYXW (Image dataset containing 1 x 4096 x 4096 x 150 dataset of FP32 data. Swizzled XYZW -> ZYXW)
@@ -46,13 +47,8 @@ DEEP_2_I_cube.h5
             -- MAX (Max values for each XY plane)
             -- MIN (Min values for each XY plane)
             -- NAN_COUNT (Count of NaN values for each XY plane)
-            -- Percentiles (Group containing calculated percentiles for each XY plane)
-               -- PERCENTILES (Dataset of length M, containing the list of percentiles (e.g. 99.9, 0.01)
-               -- VALUES (Dataset with shape 1 x 150 x M, containing the values of the percentiles for each XY plane)
-            -- Histogram (Group containing calculated histograms for each XY plane)
-               -- BIN_WIDTHS (Scalar dataset of length 1 x 150, storing bin widths of each histogram)
-               -- FIRST_CENTERS (Scalar dataset of length 1 x 150, storing center of first bin for each histogram)
-               -- BINS (Scalar dataset of length 1 x 150 x N, storing the bin values of each histogram)
+            -- PERCENTILES (Dataset with shape 1 x 150 x M, containing the values of the percentiles for each XY plane)
+            -- HISTOGRAM (Scalar dataset of length 1 x 150 x N, storing the bin values of the histogram for each XY plane)
          -- Z (Group containing calculated statistics of DATA averaged along Z: datasets with shape 1 x 4096 x 4096)
          -- XYZ (Group containing calculated statistics of DATA averaged along XYZ: datasets with shape 1 x 1)
 
