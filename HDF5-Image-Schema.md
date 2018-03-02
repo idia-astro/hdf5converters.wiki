@@ -30,12 +30,6 @@ DEEP_2_I_cube.h5
    -- COMMENT
    -- HISTORY
    -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
-   -- AverageData (group which collects all averaged datasets, including averages of swizzled datasets)
-      -- DATA (group which collects average datasets derived from the DATA dataset)
-         -- Z (Image dataset containing 1 x 1 x 4096 x 4096 dataset of FP32 data. Averaged along Z axis)
-         -- X (Image dataset containing 1 x 150 x 4096 x 1 dataset of FP32 data. Averaged along X axis)
-      -- DATA_ZYXW (group which collects average datasets derived from the swizzled DATA_ZYXW dataset)
-         -- X (Image dataset containing 1 x 1 x 4096 x 150 dataset of FP32 data. Swizzled XYZW -> ZYXW and averaged along X axis)
    -- SwizzledData (group which collects all swizzled datasets)
       -- DATA_ZYXW (Image dataset containing 1 x 4096 x 4096 x 150 dataset of FP32 data. Swizzled XYZW -> ZYXW)
    -- Mipmaps (group which collects mipmaps for particular datasets, including swizzled and averaged datasets)
@@ -44,24 +38,24 @@ DEEP_2_I_cube.h5
          -- XY_4 (Image dataset containing 1 x 150 x 1024 x 1024 dataset, mipmap of each XY plane)
       -- DATA_ZYXW (group which collects mipmaps derived from the swizzled DATA_ZYXW dataset)
          -- ZY_2 (Image dataset containing 1 x 4096 x 2048 x 75 dataset, mipmap of each ZY plane)
-      -- DATA_AVG_Z (group which collects mipmaps derived from AverageData/DATA/Z)
+      -- DATA_MEAN_Z (group which collects mipmaps derived from Statistics/DATA/Z/MEAN)
    -- Statistics (group which collects groups of statistics for particular datasets, including swizzled and averaged datasets)
       -- DATA (group which collects statistics derived from the DATA dataset)
-         -- XY (Group containing calculated statistics of XY planes for DATA dataset)
-            -- MAX_VALS (Scalar dataset of length 1 x 150, with max values for each XY plane stored)
-            -- MEANS (Scalar dataset of length 1 x 150, with mean values for each XY plane stored)
-            -- MIN_VALS
-            -- NAN_COUNTS
+         -- XY (Group containing calculated statistics of XY planes for DATA dataset: datasets with shape 1 x 150)
+            -- MEAN (Mean values for each XY plane)
+            -- MAX (Max values for each XY plane)
+            -- MIN (Min values for each XY plane)
+            -- NAN_COUNT (Count of NaN values for each XY plane)
             -- Percentiles (Group containing calculated percentiles for each XY plane)
-               -- PERCENTILES (Scalar dataset of length M, containing the list of percentiles (e.g. 99.9, 0.01)
-               -- VALUES (Scalar dataset of length M, containing the values of the percentiles calculated
-            -- Histograms (Group containing calculated histograms for each XY plane)
+               -- PERCENTILES (Dataset of length M, containing the list of percentiles (e.g. 99.9, 0.01)
+               -- VALUES (Dataset with shape 1 x 150 x M, containing the values of the percentiles for each XY plane)
+            -- Histogram (Group containing calculated histograms for each XY plane)
                -- BIN_WIDTHS (Scalar dataset of length 1 x 150, storing bin widths of each histogram)
                -- FIRST_CENTERS (Scalar dataset of length 1 x 150, storing center of first bin for each histogram)
                -- BINS (Scalar dataset of length 1 x 150 x N, storing the bin values of each histogram)
-          -- XYZ (Group containing calculated statistics of entire XYZ cube of DATA dataset)
-      -- DATA_AVG_Z
-         -- XY (Group containing calculated statistics from the AverageData/DATA/Z dataset, a single XY plane)
+         -- Z (Group containing calculated statistics of DATA averaged along Z: datasets with shape 1 x 4096 x 4096)
+         -- XYZ (Group containing calculated statistics of DATA averaged along XYZ: datasets with shape 1 x 1)
+
       -- DATA_ZYXW
          -- ZY (Group containing calculated statistics of ZY planes for swizzled DATA_ZYXW dataset)
 ```
