@@ -48,7 +48,7 @@ DEEP_2_I_cube.h5
             -- MIN (Min values for each XY plane)
             -- NAN_COUNT (Count of NaN values for each XY plane)
             -- PERCENTILES (Dataset with shape 1 x 150 x M, containing the values of the percentiles for each XY plane)
-            -- HISTOGRAM (Scalar dataset of length 1 x 150 x N, storing the bin values of the histogram for each XY plane)
+            -- HISTOGRAM (Dataset with shape 1 x 150 x N, storing the bin values of the histogram for each XY plane)
          -- Z (Group containing calculated statistics of DATA averaged along Z: datasets with shape 1 x 4096 x 4096)
          -- XYZ (Group containing calculated statistics of DATA averaged along XYZ: datasets with shape 1 x 1)
 
