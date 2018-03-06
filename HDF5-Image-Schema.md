@@ -19,7 +19,7 @@ DEEP_2_I_cube.h5
 -- 0
    -- COMMENT
    -- HISTORY
-   -- DATA (1 x 150 x 4096 x 4096 dataset of FP32 data)
+   -- DATA (Dataset with shape 1 x 150 x 4096 x 4096 containing FP32 data)
 ```
 
 We write both the data and the attributes to a group called `0`, which corresponds to the first HDU of the original FITS file. We are discussing including other HDUs, if they are present, as separate numbered groups at the top level of the HDF5 file, but the expected role and format of these HDUs needs to be investigated further.
@@ -35,19 +35,19 @@ DEEP_2_I_cube.h5
 -- 0
    -- COMMENT
    -- HISTORY
-   -- DATA (1 x 150 x 4096 x 4096 dataset of FP32 data)
+   -- DATA (Dataset with shape 1 x 150 x 4096 x 4096 containing FP32 data)
 
    -- PERCENTILE_RANKS (Dataset of length M, containing the list of percentile ranks (e.g. 99.9, 0.01)
 
    -- SwizzledData (group which collects all swizzled datasets)
-      -- DATA_ZYXW (Image dataset containing 1 x 4096 x 4096 x 150 dataset of FP32 data. Swizzled XYZW -> ZYXW)
+      -- DATA_ZYXW (Dataset with shape 1 x 4096 x 4096 x 150 containing FP32 data. Swizzled XYZW -> ZYXW)
 
    -- Mipmaps (group which collects mipmaps for particular datasets, including swizzled and averaged datasets)
       -- DATA (group which collects mipmaps derived from the DATA dataset)
-         -- XY_2 (Image dataset containing 1 x 150 x 2048 x 2048 dataset, mipmap of each XY plane)
-         -- XY_4 (Image dataset containing 1 x 150 x 1024 x 1024 dataset, mipmap of each XY plane)
+         -- XY_2 (Dataset with shape 1 x 150 x 2048 x 2048, mipmap of each XY plane)
+         -- XY_4 (Dataset with shape 1 x 150 x 1024 x 1024, mipmap of each XY plane)
       -- DATA_ZYXW (group which collects mipmaps derived from the swizzled DATA_ZYXW dataset)
-         -- ZY_2 (Image dataset containing 1 x 4096 x 2048 x 75 dataset, mipmap of each ZY plane)
+         -- ZY_2 (Dataset with shape 1 x 4096 x 2048 x 75, mipmap of each ZY plane)
       -- DATA_MEAN_Z (group which collects mipmaps derived from Statistics/DATA/Z/MEAN)
 
    -- Statistics (group which collects groups of statistics for particular datasets, including swizzled and averaged datasets)
