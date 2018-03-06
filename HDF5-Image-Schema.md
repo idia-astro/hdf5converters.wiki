@@ -1,8 +1,6 @@
 ## Requirements
 
-We have considered adopting the [HDFITS](http://fits2hdf.readthedocs.io)[ [1]](http://www.sciencedirect.com/science/article/pii/S2213133715000554) schema as a starting point, as this closely resembles the FITS standard, and would allow for easy conversion of N-dimensional data sets.
-
-In order to meet IDIA's requirements, a schema needs to support the following information, in the form of additional datasets or metadata: 
+Our aim is to produce a schema which translates existing data and attributes from a FITS file to HDF5 in as simple and straightforward a way as possible, while also providing the means for us to store additional data which it is advantageous for us to cache on disk. In order to meet IDIA's requirements, a schema needs to support the following information, in the form of additional datasets or metadata: 
 
 * Average datasets, constructed by averaging the dataset along a particular axis (normally Z). These generally have a higher signal to noise ratio, and are useful during datavis. Calculating them on the fly is computationally expensive, and results can easily be baked into the file. The name of the axis along which the average is taken should be indicated by the dataset name.
 * Swizzled datasets (i.e. rotating XYZ -> ZYX) datasets will allow for enormous speedups when reading image slices along non-principal axes. The schema should define how optional swizzled datasets are stored in a standardised manner, so software supporting the schema can check for these datasets when performing I/O-intensive dataset slices, such as reading a Z-profile at a given (X,Y) pixel value. The name of the swizzled dataset should indicated the swizzled layout.
@@ -12,21 +10,30 @@ In order to meet IDIA's requirements, a schema needs to support the following in
 * Combination of the above (e.g. histograms and percentile values for the average image)
 
 ## Example
-As a working example, the `DEEP_2_I_cube.fits` file available on CyberSKA (ZA) is used It consists of a single HDU, with a 4D dataset (4096x4096 in the XY dimensions, 150 in the Z, and a single stokes parameter). After processing through `fits2hdf5`, the file `DEEP_2_I_cube.h5` is produced, with the file outline as:
+
+As a working example, the `DEEP_2_I_cube.fits` file available on CyberSKA (ZA) is used It consists of a single HDU, with a 4D dataset (4096x4096 in the XY dimensions, 150 in the Z, and a single stokes parameter).
+
+If we use our prototype converter on this file with no additional parameters, we will only translate the dataset and a selection of attributes from the header:
 
 ```
 DEEP_2_I_cube.h5
--- Primary (Group. Attributes of group correspond to FITS header variables)
-   -- COMMENT (Text dataset containing comments from FITS file)
-   -- HISTORY (Text dataset containing history from FITS file)
+-- 0
+   -- COMMENT
+   -- HISTORY
    -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
 ```
 
-The attributes of the `Primary` group are translated directly from the FITS header file. For example, values such as `CRPIX1`, `CDELT4`, `CTYPE4` and so on are stored as attributes. The proposed data structure for additional features described above would be:
+We write both the data and the attributes to a group called `0`, which corresponds to the first HDU of the original FITS file. We are discussing including other HDUs from the original file as separate numbered groups at the top level of the HDF5 file, but the expected role and format of these HDUs needs to be investigated further.
+
+We currently keep the following header attributes: `BUNIT`, `DATE-OBS`, `EQUINOX`, `INSTR`, `OBSDEC`, `OBSERVER`, `OBSGEO-X`, `OBSGEO-Y`, `OBSGEO-Z`, `OBSRA`, `RADESYS`, `TELE`, `TIMESYS`, as well as any attributes beginning with `CDELT`, `CROTA`, `CRPIX`, `CRVAL`, `CTYPE`, `CUNIT` or `NAXIS`, but this is not a final list. We may decide to preserve all header attributes, or possibly the original header in its entirety, if we decide that lossless translation from FITS to HDF5 and back to FITS is valuable.
+
+We translate the `COMMENT` and `HISTORY` attributes to datasets rather than multidimensional attributes.
+
+To calculate the statistics and other additional features described above we would pass additional parameters to our converter, specifying which of the additional datasets should be calculated. For example, we would pass in axes along which statistics, histograms or percentiles should be calculated. We show a proposed schema for these additional features:
 
 ```
 DEEP_2_I_cube.h5
--- Primary
+-- 0
    -- COMMENT
    -- HISTORY
    -- PERCENTILE_RANKS (Dataset of length M, containing the list of percentile ranks (e.g. 99.9, 0.01)
@@ -56,4 +63,4 @@ DEEP_2_I_cube.h5
          -- ZY (Group containing calculated statistics of ZY planes for swizzled DATA_ZYXW dataset)
 ```
 
-A file will generally contain only a selection of the above additional features, depending on application. Features can be stripped off by selectively copying datasets when offering downloads to clients. For example, swizzled datasets and mipmaps are stored purely for performance reasons, and can be removed when offering a download to clients, to minimise file size. 
+A file will generally contain only a selection of the above additional features, depending on the application. We can strip features out by selectively copying datasets when offering downloads to clients. For example, swizzled datasets and mipmaps are stored purely for performance reasons, and can be removed when we offer a download to clients, to minimise file size. 
