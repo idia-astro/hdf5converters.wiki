@@ -29,17 +29,20 @@ We currently keep the following header attributes: `BUNIT`, `DATE-OBS`, `EQUINOX
 
 We translate the `COMMENT` and `HISTORY` attributes to datasets rather than multidimensional attributes.
 
-To calculate the statistics and other additional features described above we would pass additional parameters to our converter, specifying which of the additional datasets should be calculated. For example, we would pass in axes along which statistics, histograms or percentiles should be calculated. We show a proposed schema for these additional features:
+To add statistics, swizzled datasets or other features described above we would pass additional parameters to our converter: for example, one or more sets of axes along which statistics, histograms or percentiles should be calculated. We show an outline of our proposed schema for storing these additional features in the HDF5 file:
 
 ```
 DEEP_2_I_cube.h5
 -- 0
    -- COMMENT
    -- HISTORY
-   -- PERCENTILE_RANKS (Dataset of length M, containing the list of percentile ranks (e.g. 99.9, 0.01)
    -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
+
+   -- PERCENTILE_RANKS (Dataset of length M, containing the list of percentile ranks (e.g. 99.9, 0.01)
+
    -- SwizzledData (group which collects all swizzled datasets)
       -- DATA_ZYXW (Image dataset containing 1 x 4096 x 4096 x 150 dataset of FP32 data. Swizzled XYZW -> ZYXW)
+
    -- Mipmaps (group which collects mipmaps for particular datasets, including swizzled and averaged datasets)
       -- DATA (group which collects mipmaps derived from the DATA dataset)
          -- XY_2 (Image dataset containing 1 x 150 x 2048 x 2048 dataset, mipmap of each XY plane)
@@ -47,6 +50,7 @@ DEEP_2_I_cube.h5
       -- DATA_ZYXW (group which collects mipmaps derived from the swizzled DATA_ZYXW dataset)
          -- ZY_2 (Image dataset containing 1 x 4096 x 2048 x 75 dataset, mipmap of each ZY plane)
       -- DATA_MEAN_Z (group which collects mipmaps derived from Statistics/DATA/Z/MEAN)
+
    -- Statistics (group which collects groups of statistics for particular datasets, including swizzled and averaged datasets)
       -- DATA (group which collects statistics derived from the DATA dataset)
          -- XY (Group containing calculated statistics of XY planes for DATA dataset: datasets with shape 1 x 150)
