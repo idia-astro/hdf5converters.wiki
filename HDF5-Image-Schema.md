@@ -19,7 +19,7 @@ DEEP_2_I_cube.h5
 -- 0
    -- COMMENT
    -- HISTORY
-   -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
+   -- DATA (1 x 150 x 4096 x 4096 dataset of FP32 data)
 ```
 
 We write both the data and the attributes to a group called `0`, which corresponds to the first HDU of the original FITS file. We are discussing including other HDUs, if they are present, as separate numbered groups at the top level of the HDF5 file, but the expected role and format of these HDUs needs to be investigated further.
@@ -35,7 +35,7 @@ DEEP_2_I_cube.h5
 -- 0
    -- COMMENT
    -- HISTORY
-   -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
+   -- DATA (1 x 150 x 4096 x 4096 dataset of FP32 data)
 
    -- PERCENTILE_RANKS (Dataset of length M, containing the list of percentile ranks (e.g. 99.9, 0.01)
 
