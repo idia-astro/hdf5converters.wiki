@@ -23,7 +23,7 @@ DEEP_2_I_cube.h5
    -- DATA (Image dataset containing 1 x 150 x 4096 x 4096 dataset of FP32 data)
 ```
 
-We write both the data and the attributes to a group called `0`, which corresponds to the first HDU of the original FITS file. We are discussing including other HDUs from the original file as separate numbered groups at the top level of the HDF5 file, but the expected role and format of these HDUs needs to be investigated further.
+We write both the data and the attributes to a group called `0`, which corresponds to the first HDU of the original FITS file. We are discussing including other HDUs, if they are present, as separate numbered groups at the top level of the HDF5 file, but the expected role and format of these HDUs needs to be investigated further.
 
 We currently keep the following header attributes: `BUNIT`, `DATE-OBS`, `EQUINOX`, `INSTR`, `OBSDEC`, `OBSERVER`, `OBSGEO-X`, `OBSGEO-Y`, `OBSGEO-Z`, `OBSRA`, `RADESYS`, `TELE`, `TIMESYS`, as well as any attributes beginning with `CDELT`, `CROTA`, `CRPIX`, `CRVAL`, `CTYPE`, `CUNIT` or `NAXIS`, but this is not a final list. We may decide to preserve all header attributes, or possibly the original header in its entirety, if we decide that lossless translation from FITS to HDF5 and back to FITS is valuable.
 
