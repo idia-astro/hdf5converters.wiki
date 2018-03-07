@@ -48,7 +48,7 @@ DEEP_2_I_cube.h5
          -- XY_4 (Dataset with shape 1 x 150 x 1024 x 1024, mipmap of each XY plane)
       -- ZYXW (group which collects mipmaps derived from the swizzled DATA_ZYXW dataset)
          -- ZY_2 (Dataset with shape 1 x 4096 x 2048 x 75, mipmap of each ZY plane)
-      -- DATA_MEAN_Z (group which collects mipmaps derived from Statistics/DATA/Z/MEAN)
+      -- MEAN_Z (group which collects mipmaps derived from Statistics/Z/MEAN)
 
    -- Statistics (group which collects groups of statistics averaged along different sets of axes)
       -- XY (Group containing statistics of XY planes: datasets with shape 1 x 150)
