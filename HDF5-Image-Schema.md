@@ -65,5 +65,6 @@ DEEP_2_I_cube.h5
       -- Z (Group containing statistics averaged along Z: datasets with shape 1 x 4096 x 4096)
       -- XYZ (Group containing statistics averaged along XYZ: datasets with shape 1 x 1)
 ```
+![Schema diagram](https://github.com/idia-astro/hdf5converters/blob/master/docs/schema.png)
 
 A file will generally contain only a selection of the above additional features, depending on the application. We can strip features out by selectively copying datasets when offering downloads to clients. For example, swizzled datasets and mipmaps are stored purely for performance reasons, and can be removed when we offer a download to clients, to minimise file size. 
