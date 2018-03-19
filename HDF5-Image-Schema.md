@@ -16,6 +16,7 @@ If we use our prototype converter on this file with no additional parameters, we
 
 ```
 DEEP_2_I_cube.h5
+-- VERSION (our schema version)
 -- 0
    -- COMMENT
    -- HISTORY
@@ -32,6 +33,7 @@ To add statistics, swizzled datasets or other features described above we would 
 
 ```
 DEEP_2_I_cube.h5
+-- VERSION (our schema version)
 -- 0
    -- COMMENT
    -- HISTORY
@@ -58,6 +60,8 @@ DEEP_2_I_cube.h5
          -- NAN_COUNT (Count of NaN values for each XY plane)
          -- PERCENTILES (Dataset with shape 1 x 150 x M, containing the values of the percentiles for each XY plane)
          -- HISTOGRAM (Dataset with shape 1 x 150 x N, storing the bin values of the histogram for each XY plane)
+         -- HIST_MIN (Per XY plane. If this exists, it determines the minimum of the histogram. Otherwise MIN is used)
+         -- HIST_MAX (Per XY plane. If this exists, it determines the maximum of the histogram. Otherwise MAX is used)
       -- Z (Group containing statistics averaged along Z: datasets with shape 1 x 4096 x 4096)
       -- XYZ (Group containing statistics averaged along XYZ: datasets with shape 1 x 1)
 ```
